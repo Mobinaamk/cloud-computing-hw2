@@ -3,9 +3,9 @@
 import json
 import os
 from functools import partial
-from urllib.parse import urlsplit
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from app.queue import join, take
 

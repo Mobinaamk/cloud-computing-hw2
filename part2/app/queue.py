@@ -9,7 +9,7 @@ from tempfile import NamedTemporaryFile
 
 def validate_name(name: str) -> str:
     if not isinstance(name, str):
-        raise ValueError("invalid name")
+        raise TypeError("invalid name")
     stripped = name.strip()
     if not stripped or len(stripped) > 40 or name.splitlines() != [name]:
         raise ValueError("invalid name")
