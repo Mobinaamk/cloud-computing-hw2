@@ -1,3 +1,10 @@
 part1/secrets/secret.txt
 .DS_Store
 .env
+
+__pycache__/
+.pytest_cache/
+.venv/
+
+part1/secrets/*.tar
+part1/secrets/*-layers/

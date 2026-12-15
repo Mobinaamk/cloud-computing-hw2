@@ -1,0 +1,45 @@
+name: Deploy historical queue page
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing Git release tag
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: queue-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+      - env:
+          VERSION: ${{ inputs.tag }}
+        run: |
+          cp -R part2/site public
+          python3 - <<'PY'
+          from html import escape
+          from os import environ
+          from pathlib import Path
+          page = Path("public/index.html")
+          content = page.read_text(encoding="utf-8")
+          assert "__VERSION__" in content
+          page.write_text(content.replace("__VERSION__", escape(environ["VERSION"])), encoding="utf-8")
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4
